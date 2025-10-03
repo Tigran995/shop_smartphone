@@ -1,7 +1,7 @@
 # ПРОСТЫЕ ТЕСТЫ БЕЗ Pytest - используем обычные assert
 
-from product import Product, Smartphone, LawnGrass
-from category import Category
+from shop_smartphone.product import Product, Smartphone, LawnGrass
+from shop_smartphone.category import Category
 
 
 def test_product_creation():
