@@ -1,25 +1,41 @@
-# Магазин товаров
+# Online Store Management System
 
-Проект представляет собой систему управления товарами магазина.
+A Python-based online store management system with product catalog, categories, and inventory management.
 
-## Функциональность
+## Features
 
-- Базовый класс Product для товаров
-- Классы-наследники: Smartphone и LawnGrass
-- Категории товаров
-- Ограничения на сложение товаров разных классов
-- Проверки при добавлении товаров в категории
+### Core Functionality
+- **Product Management**: Base Product class with common attributes
+- **Category System**: Organize products into categories  
+- **Inventory Tracking**: Track product quantities and prices
 
-## Установка
+### Product Types
+- **Smartphone**: Electronic devices with specific attributes
+- **LawnGrass**: Garden products with growth characteristics
 
-1. Клонируйте репозиторий
-2. Установите зависимости: `pip install -r requirements.txt`
-3. Запустите тесты: `pytest tests/`
-4. Запустите приложение: `python src/main.py`
+### Advanced Features
+- **Magic Methods**: `__str__`, `__add__` for intuitive operations
+- **Type Validation**: Ensure product type consistency
+- **Iterator Pattern**: Iterate through category products
+- **Property Decorators**: Controlled attribute access
 
-## Структура проекта
+## Recent Updates
 
-- `src/models/` - модули с классами
-- `tests/` - модульные тесты
-- `src/main.py` - точка входа в приложение
+### Homework 16.2 Enhancements
+- **Abstract Base Classes**: `BaseProduct` and `BaseEntity` for common functionality
+- **Logging Mixin**: Automatic logging of object creation
+- **Order System**: New Order class for customer orders
+- **Improved Architecture**: Better class hierarchy and separation of concerns
 
+### Technical Improvements
+- **PEP8 Compliance**: Code follows Python style guidelines
+- **Comprehensive Testing**: High test coverage with pytest
+- **Error Handling**: Proper exception management
+- **Code Quality**: Clean, maintainable code structure
+
+## Installation
+
+```bash
+git clone <repository-url>
+cd online-store
+pip install -r requirements.txt

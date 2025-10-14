@@ -1,117 +1,209 @@
-from product import Smartphone, LawnGrass
-from category import Category
+from product import Product, Smartphone, LawnGrass
+from category import Category, Order
 
 
-def main():
-    print("=== МАГАЗИН ТОВАРОВ ===\n")
+def demonstrate_product_operations():
+    """Demonstrate various product operations"""
+    print("=== PRODUCT OPERATIONS ===")
 
-    # Создаем товары
-    print("1. СОЗДАЕМ ТОВАРЫ:")
+    # Create products
+    try:
+        laptop = Product("Gaming Laptop", "High-performance gaming laptop", 75000.0, 3)
+        phone = Smartphone("iPhone 15", "Premium smartphone", 100000.0, 5, 95, "15 Pro", 256, "Black")
+        grass = LawnGrass("Premium Grass", "Quality lawn seeds", 1500.0, 20, "USA", "14 days", "Green")
 
-    smartphone1 = Smartphone(
-        "Samsung Galaxy S23",
-        "Хороший телефон с камерой 50MP",
-        80000,
-        5,
-        95,
-        "S23",
-        256,
-        "черный"
-    )
+        print("✅ Products created successfully")
+        print(f"Laptop: {laptop}")
+        print(f"Phone: {phone}")
+        print(f"Grass: {grass}")
 
-    smartphone2 = Smartphone(
-        "iPhone 15",
-        "Премиальный смартфон",
-        120000,
-        3,
-        98,
-        "15",
-        512,
-        "белый"
-    )
+    except (ValueError, TypeError) as e:
+        print(f"❌ Error creating products: {e}")
+        return
 
-    lawn_grass1 = LawnGrass(
-        "Трава элитная",
-        "Для красивого газона",
-        500,
-        20,
-        "Россия",
-        "7 дней",
-        "зеленый"
-    )
+    # Product operations
+    print("\n--- Quantity Management ---")
+    try:
+        laptop.increase_quantity(2)
+        print(f"✅ Increased laptop quantity: {laptop.quantity}")
 
-    lawn_grass2 = LawnGrass(
-        "Трава спортивная",
-        "Для футбольного поля",
-        700,
-        15,
-        "Германия",
-        "5 дней",
-        "темно-зеленый"
-    )
+        laptop.decrease_quantity(1)
+        print(f"✅ Decreased laptop quantity: {laptop.quantity}")
 
-    # Показываем информацию о товарах
-    print("Созданные товары:")
-    print(f"- {smartphone1.show_info()}")
-    print(f"- {smartphone2.show_info()}")
-    print(f"- {lawn_grass1.show_info()}")
-    print(f"- {lawn_grass2.show_info()}")
-    print()
+        # This should fail
+        laptop.decrease_quantity(10)
+    except ValueError as e:
+        print(f"❌ Expected error: {e}")
 
-    # Тестируем сложение товаров
-    print("2. СЛОЖЕНИЕ ТОВАРОВ:")
+    print("\n--- Price Operations ---")
+    try:
+        print(f"Original price: {laptop.price}")
+        laptop.apply_discount(10)  # 10% discount
+        print(f"Price after 10% discount: {laptop.price}")
 
-    # Правильное сложение
-    smartphones_total = smartphone1.add_smartphone(smartphone2)
-    print(f"Общая стоимость смартфонов: {smartphones_total} руб.")
+        # This should fail
+        laptop.apply_discount(150)
+    except ValueError as e:
+        print(f"❌ Expected error: {e}")
 
-    lawn_grass_total = lawn_grass1.add_lawn_grass(lawn_grass2)
-    print(f"Общая стоимость газонной травы: {lawn_grass_total} руб.")
+    print("\n--- Product Addition ---")
+    try:
+        phone2 = Smartphone("Samsung S23", "Flagship", 80000.0, 2, 92, "S23", 128, "White")
+        total_value = phone + phone2
+        print(f"✅ Total smartphones value: {total_value} руб.")
 
-    # Неправильное сложение
-    error_result = smartphone1.add_smartphone(lawn_grass1)
-    print(f"Попытка сложить смартфон и траву: {error_result}")
-    print()
-
-    # Работа с категориями
-    print("3. РАБОТА С КАТЕГОРИЯМИ:")
-
-    # Создаем категории
-    smartphones_category = Category("Смартфоны", "Мобильные телефоны и гаджеты")
-    lawn_grass_category = Category("Газонная трава", "Семена для сада и огорода")
-
-    # Добавляем товары в категории
-    print(smartphones_category.add_product(smartphone1))
-    print(smartphones_category.add_product(smartphone2))
-
-    print(lawn_grass_category.add_product(lawn_grass1))
-    print(lawn_grass_category.add_product(lawn_grass2))
-    print()
-
-    # Показываем товары в категориях
-    print(smartphones_category.show_products())
-    print(lawn_grass_category.show_products())
-
-    # Тестируем ошибки
-    print("4. ТЕСТИРОВАНИЕ ОШИБОК:")
-
-    # Попытка добавить не товар в категорию
-    error_add = smartphones_category.add_product("Это не товар")
-    print(error_add)
-
-    # Попытка добавить товар другого типа
-    error_add2 = smartphones_category.add_product(lawn_grass1)
-    print(error_add2)
-    print()
-
-    # Итоговая информация
-    print("5. ИТОГИ:")
-    print(f"Всего смартфонов: {smartphones_category.get_products_count()}")
-    print(f"Всего видов травы: {lawn_grass_category.get_products_count()}")
-    print(f"Общая стоимость всех смартфонов: {smartphones_total} руб.")
-    print(f"Общая стоимость всей травы: {lawn_grass_total} руб.")
+        # This should fail (different types)
+        invalid_total = phone + grass
+    except TypeError as e:
+        print(f"❌ Expected error: {e}")
 
 
-if __name__ == "__main__":
-    main()
+def demonstrate_category_operations():
+    """Demonstrate category operations with error handling"""
+    print("\n=== CATEGORY OPERATIONS ===")
 
+    try:
+        # Create products
+        products = [
+            Smartphone("Budget Phone", "Affordable", 20000.0, 10, 85, "Model A", 64, "Black"),
+            Smartphone("Flagship Phone", "Premium", 100000.0, 3, 98, "Model B", 512, "Silver"),
+            Smartphone("Mid-range", "Balanced", 50000.0, 7, 92, "Model C", 256, "Blue")
+        ]
+
+        # Create category
+        electronics = Category("Electronics", "Electronic devices category", products)
+        print(f"✅ Category created: {electronics}")
+
+        # Category operations
+        print(f"Total products in category: {electronics.get_products_count()}")
+        print(f"Total category value: {electronics.get_total_value()} руб.")
+
+        # Find products
+        found = electronics.find_product_by_name("flagship phone")
+        print(f"Found products: {[p.name for p in found]}")
+
+        # Price range search
+        affordable = electronics.get_products_by_price_range(0, 30000)
+        print(f"Affordable products: {[p.name for p in affordable]}")
+
+    except (ValueError, TypeError) as e:
+        print(f"❌ Error in category operations: {e}")
+
+
+def demonstrate_error_handling():
+    """Comprehensive error handling demonstration"""
+    print("\n=== ERROR HANDLING DEMONSTRATION ===")
+
+    # Invalid product creation
+    print("--- Invalid Product Creation ---")
+    try:
+        invalid_product = Product("", "Description", 100.0, 5)  # Empty name
+    except ValueError as e:
+        print(f"✅ Caught error: {e}")
+
+    try:
+        invalid_product = Product("Test", "Desc", -100.0, 5)  # Negative price
+    except ValueError as e:
+        print(f"✅ Caught error: {e}")
+
+    try:
+        invalid_product = Smartphone("Phone", "Desc", 50000.0, 2, 150, "A", 128, "Black")  # Invalid performance
+    except ValueError as e:
+        print(f"✅ Caught error: {e}")
+
+    # Invalid category operations
+    print("\n--- Invalid Category Operations ---")
+    try:
+        category = Category("", "Description")  # Empty name
+    except ValueError as e:
+        print(f"✅ Caught error: {e}")
+
+    try:
+        category = Category("Test", "Desc")
+        category.add_product("not a product")  # Wrong type
+    except TypeError as e:
+        print(f"✅ Caught error: {e}")
+
+    # Invalid order operations
+    print("\n--- Invalid Order Operations ---")
+    try:
+        product = Product("Test", "Desc", 100.0, 5)
+        invalid_order = Order(product, 10)  # Not enough quantity
+    except ValueError as e:
+        print(f"✅ Caught error: {e}")
+
+    try:
+        invalid_order = Order(product, -2)  # Negative quantity
+    except ValueError as e:
+        print(f"✅ Caught error: {e}")
+
+
+def demonstrate_order_operations():
+    """Demonstrate order operations"""
+    print("\n=== ORDER OPERATIONS ===")
+
+    try:
+        product = Product("MacBook Pro", "Apple laptop", 150000.0, 5)
+        order = Order(product, 2)
+
+        print(f"✅ Order created: {order}")
+        print(f"Order total: {order.total_price} руб.")
+
+        # Update order
+        order.update_quantity(3)
+        print(f"✅ Updated order: {order}")
+
+        # Apply discount
+        order.apply_discount(15)  # 15% discount
+        print(f"✅ Order with 15% discount: {order}")
+
+    except (ValueError, TypeError) as e:
+        print(f"❌ Error in order operations: {e}")
+
+
+if __name__ == '__main__':
+    # Run all demonstrations
+    demonstrate_product_operations()
+    demonstrate_category_operations()
+    demonstrate_error_handling()
+    demonstrate_order_operations()
+
+    # Original main.py code (simplified)
+    print("\n" + "=" * 50)
+    print("ORIGINAL MAIN.PY CODE")
+    print("=" * 50)
+
+    try:
+        product1 = Product("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5)
+        product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
+        product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
+
+        print(product1.name)
+        print(product1.description)
+        print(product1.price)
+        print(product1.quantity)
+
+        category1 = Category("Смартфоны",
+                             "Смартфоны, как средство не только коммуникации, но и получения дополнительных функций для удобства жизни",
+                             [product1, product2, product3])
+
+        print(category1.name == "Смартфоны")
+        print(category1.description)
+        print(len(category1.products))
+        print(category1.category_count)
+        print(category1.product_count)
+
+        product4 = Product("55\" QLED 4K", "Фоновая подсветка", 123000.0, 7)
+        category2 = Category("Телевизоры",
+                             "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
+                             [product4])
+
+        print(category2.name)
+        print(category2.description)
+        print(len(category2.products))
+        print(category2.products[0].name)
+
+    except Exception as e:
+        print(f"Error in original code: {e}")
+
+        
