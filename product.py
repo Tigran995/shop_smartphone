@@ -2,15 +2,13 @@ class Product:
     def __init__(self, name, description, price, quantity):
         self.name = name
         self.description = description
-        self.__price = price  # Приватный атрибут
+        self.__price = price
         self.quantity = quantity
 
-    # Геттер для price
     @property
     def price(self):
         return self.__price
 
-    # Сеттер для price
     @price.setter
     def price(self, new_price):
         if new_price > 0:
@@ -22,7 +20,16 @@ class Product:
         return f"{self.name} - {self.__price} руб. (Осталось: {self.quantity})"
 
     def __str__(self):
-        return self.name
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other):
+        if isinstance(other, Product):
+            return (self.price * self.quantity) + (other.price * other.quantity)
+        else:
+            raise TypeError("Можно складывать только объекты Product")
+
+    def __repr__(self):
+        return f"Product('{self.name}', '{self.description}', {self.price}, {self.quantity})"
 
 
 class Smartphone(Product):
@@ -37,11 +44,14 @@ class Smartphone(Product):
         base_info = super().show_info()
         return f"{base_info}, Модель: {self.model}, Память: {self.memory}GB, Цвет: {self.color}"
 
-    def add_smartphone(self, other):
+    def __str__(self):
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other):
         if isinstance(other, Smartphone):
-            return self.price + other.price  # Используем геттер
+            return (self.price * self.quantity) + (other.price * other.quantity)
         else:
-            return "Ошибка: можно складывать только смартфоны"
+            raise TypeError("Можно складывать только объекты Smartphone")
 
 
 class LawnGrass(Product):
@@ -55,9 +65,12 @@ class LawnGrass(Product):
         base_info = super().show_info()
         return f"{base_info}, Страна: {self.country}, Всхожесть: {self.germination_period}, Цвет: {self.color}"
 
-    def add_lawn_grass(self, other):
+    def __str__(self):
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other):
         if isinstance(other, LawnGrass):
-            return self.price + other.price  # Используем геттер
+            return (self.price * self.quantity) + (other.price * other.quantity)
         else:
-            return "Ошибка: можно складывать только газонную траву"
+            raise TypeError("Можно складывать только объекты LawnGrass")
 
