@@ -2,14 +2,27 @@ class Product:
     def __init__(self, name, description, price, quantity):
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price  # Приватный атрибут
         self.quantity = quantity
 
-    def get_total_price(self):
-        return self.price * self.quantity
+    # Геттер для price
+    @property
+    def price(self):
+        return self.__price
+
+    # Сеттер для price
+    @price.setter
+    def price(self, new_price):
+        if new_price > 0:
+            self.__price = new_price
+        else:
+            print("Ошибка: цена должна быть больше нуля")
 
     def show_info(self):
-        return f"{self.name} - {self.price} руб. (осталось: {self.quantity})"
+        return f"{self.name} - {self.__price} руб. (Осталось: {self.quantity})"
+
+    def __str__(self):
+        return self.name
 
 
 class Smartphone(Product):
@@ -20,10 +33,15 @@ class Smartphone(Product):
         self.memory = memory
         self.color = color
 
+    def show_info(self):
+        base_info = super().show_info()
+        return f"{base_info}, Модель: {self.model}, Память: {self.memory}GB, Цвет: {self.color}"
+
     def add_smartphone(self, other):
-        if not isinstance(other, Smartphone):
+        if isinstance(other, Smartphone):
+            return self.price + other.price  # Используем геттер
+        else:
             return "Ошибка: можно складывать только смартфоны"
-        return self.get_total_price() + other.get_total_price()
 
 
 class LawnGrass(Product):
@@ -33,7 +51,13 @@ class LawnGrass(Product):
         self.germination_period = germination_period
         self.color = color
 
+    def show_info(self):
+        base_info = super().show_info()
+        return f"{base_info}, Страна: {self.country}, Всхожесть: {self.germination_period}, Цвет: {self.color}"
+
     def add_lawn_grass(self, other):
-        if not isinstance(other, LawnGrass):
+        if isinstance(other, LawnGrass):
+            return self.price + other.price  # Используем геттер
+        else:
             return "Ошибка: можно складывать только газонную траву"
-        return self.get_total_price() + other.get_total_price()
+

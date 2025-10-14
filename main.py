@@ -1,6 +1,9 @@
 from product import Smartphone, LawnGrass
 from category import Category
 
+from product import Smartphone, LawnGrass
+from category import Category
+
 
 def main():
     print("=== МАГАЗИН ТОВАРОВ ===\n")
@@ -19,6 +22,20 @@ def main():
         "черный"
     )
 
+    # Тестируем геттер и сеттер
+    print("2. ТЕСТИРУЕМ ГЕТТЕР И СЕТТЕР:")
+    print(f"Текущая цена: {smartphone1.price} руб.")  # Используем геттер
+
+    # Меняем цену через сеттер
+    smartphone1.price = 75000  # Используем сеттер
+    print(f"Новая цена: {smartphone1.price} руб.")
+
+    # Пытаемся установить невалидную цену
+    smartphone1.price = -100  # Должно выдать ошибку
+
+    print()
+
+    # Остальной код остается таким же...
     smartphone2 = Smartphone(
         "iPhone 15",
         "Премиальный смартфон",
@@ -51,7 +68,7 @@ def main():
     )
 
     # Показываем информацию о товарах
-    print("Созданные товары:")
+    print("3. СОЗДАННЫЕ ТОВАРЫ:")
     print(f"- {smartphone1.show_info()}")
     print(f"- {smartphone2.show_info()}")
     print(f"- {lawn_grass1.show_info()}")
@@ -59,53 +76,33 @@ def main():
     print()
 
     # Тестируем сложение товаров
-    print("2. СЛОЖЕНИЕ ТОВАРОВ:")
-
-    # Правильное сложение
+    print("4. СЛОЖЕНИЕ ТОВАРОВ:")
     smartphones_total = smartphone1.add_smartphone(smartphone2)
     print(f"Общая стоимость смартфонов: {smartphones_total} руб.")
 
     lawn_grass_total = lawn_grass1.add_lawn_grass(lawn_grass2)
     print(f"Общая стоимость газонной травы: {lawn_grass_total} руб.")
 
-    # Неправильное сложение
     error_result = smartphone1.add_smartphone(lawn_grass1)
     print(f"Попытка сложить смартфон и траву: {error_result}")
     print()
 
     # Работа с категориями
-    print("3. РАБОТА С КАТЕГОРИЯМИ:")
-
-    # Создаем категории
+    print("5. РАБОТА С КАТЕГОРИЯМИ:")
     smartphones_category = Category("Смартфоны", "Мобильные телефоны и гаджеты")
     lawn_grass_category = Category("Газонная трава", "Семена для сада и огорода")
 
-    # Добавляем товары в категории
     print(smartphones_category.add_product(smartphone1))
     print(smartphones_category.add_product(smartphone2))
-
     print(lawn_grass_category.add_product(lawn_grass1))
     print(lawn_grass_category.add_product(lawn_grass2))
     print()
 
-    # Показываем товары в категориях
     print(smartphones_category.show_products())
     print(lawn_grass_category.show_products())
 
-    # Тестируем ошибки
-    print("4. ТЕСТИРОВАНИЕ ОШИБОК:")
-
-    # Попытка добавить не товар в категорию
-    error_add = smartphones_category.add_product("Это не товар")
-    print(error_add)
-
-    # Попытка добавить товар другого типа
-    error_add2 = smartphones_category.add_product(lawn_grass1)
-    print(error_add2)
-    print()
-
     # Итоговая информация
-    print("5. ИТОГИ:")
+    print("6. ИТОГИ:")
     print(f"Всего смартфонов: {smartphones_category.get_products_count()}")
     print(f"Всего видов травы: {lawn_grass_category.get_products_count()}")
     print(f"Общая стоимость всех смартфонов: {smartphones_total} руб.")
